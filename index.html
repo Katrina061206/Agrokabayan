@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b45">
+  <title>AGROKABAYAN | Farmer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="auth-brand">
+        <div class="brand-mark">🌾</div>
+        <div><strong id="authTitle">AGROKABAYAN</strong><small>Grow together, harvest better</small></div>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Log in</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Register</button>
+      </div>
+      <form id="loginForm" class="auth-form" novalidate>
+        <label class="form-group">Username<input id="loginUsername" type="text" autocomplete="username" maxlength="30"></label>
+        <label class="form-group">Password<input id="loginPassword" type="password" autocomplete="current-password" maxlength="128"></label>
+        <p class="auth-error" id="loginError" role="alert"></p>
+        <button type="submit" class="primary-button auth-submit">Log in</button>
+      </form>
+      <form id="registerForm" class="auth-form" novalidate hidden>
+        <label class="form-group">Username<input id="regUsername" type="text" autocomplete="username" maxlength="30" placeholder="3 to 30 letters, numbers, . _ -"></label>
+        <label class="form-group">Password<input id="regPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="At least 6 characters"></label>
+        <label class="form-group">Confirm Password<input id="regConfirm" type="password" autocomplete="new-password" maxlength="128"></label>
+        <p class="auth-error" id="registerError" role="alert"></p>
+        <button type="submit" class="primary-button auth-submit">Create Account</button>
+      </form>
+      <p class="auth-note">Accounts and farm records are saved only in this browser.</p>
+    </section>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🌾</div>
+        <div><strong>AGROKABAYAN</strong><small>Grow together, harvest better</small></div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      </div>
+      <div class="profile">
+        <div class="avatar">👨‍🌾</div>
+        <div><strong id="profileName">Farmer's Portal</strong><small id="profileRole">Barangay Farmer</small></div>
+      </div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <p class="nav-label">MENU</p>
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="farm"><span>🌱</span> My Rice Farm</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Farm Calendar</button>
+        <button class="nav-link" data-page="guide"><span>☘</span> Rice Growing Guide</button>
+        <button class="nav-link" data-page="reports"><span>▤</span> Farm Reports</button>
+        <button class="nav-link" data-page="admin" id="adminNavLink" hidden><span>♙</span> Farmer Management</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button type="button" class="logout-button" id="logoutButton">Log out</button>
+        <div class="tip-card"><span>💡</span><strong>Tip of the day</strong><p>Keep your field clean and check water levels regularly.</p></div>
+        <small>AGROKABAYAN • Prototype v1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow">WELCOME TO YOUR FARM SPACE</p><h1 id="pageHeading">Dashboard</h1></div>
+        <div class="topbar-right"><span class="date-pill" id="currentDate"></span><button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">♧</button></div>
+      </header>
+
+      <div class="page-content">
+        <section id="dashboardPage" class="page-section active">
+          <div class="welcome-banner">
+            <div><span class="banner-tag">YOUR FARM, YOUR FUTURE</span><h2>Maayong adlaw, Farmer! 🌾</h2><p>Manage your rice farm and keep track of every growing season.</p><button class="primary-button" data-go="farm">Manage My Farm <span>→</span></button></div>
+            <div class="banner-art" aria-hidden="true">🌾</div>
+          </div>
+
+          <div class="section-heading"><div><h2>Farm Overview</h2><p>Here's a quick look at your farm records.</p></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total Farm Records</span><span class="stat-icon">🌱</span></div><strong id="totalCrops">0</strong><small>Saved farm records</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Growing Farms</span><span class="stat-icon">🌿</span></div><strong id="dashboardGrowing">0</strong><small>Currently growing</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total Farm Area</span><span class="stat-icon">📐</span></div><strong id="dashboardArea">0 ha</strong><small>Combined land area</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Ready for Harvest</span><span class="stat-icon">🌾</span></div><strong id="dashboardHarvest">0</strong><small>Marked ready to harvest</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><h3>Quick Actions</h3><p>What would you like to do today?</p></div></div>
+              <div class="quick-actions">
+                <button class="quick-action" data-go="farm"><span class="quick-icon green">＋</span><span><strong>Add Farm Record</strong><small>Register a rice field</small></span><b>→</b></button>
+                <button class="quick-action" data-go="calendar"><span class="quick-icon yellow">▦</span><span><strong>View Farm Calendar</strong><small>Plan farm activities</small></span><b>→</b></button>
+                <button class="quick-action" data-go="guide"><span class="quick-icon blue">☘</span><span><strong>Rice Growing Guide</strong><small>Review helpful tips</small></span><b>→</b></button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h3>Getting Started</h3><p>Simple steps to use AGROKABAYAN.</p></div></div>
+              <ol class="getting-started"><li><span>1</span><div><strong>Add your rice farm</strong><small>Enter your field details.</small></div></li><li><span>2</span><div><strong>Track your growing season</strong><small>Keep planting and harvest dates.</small></div></li><li><span>3</span><div><strong>Plan farm activities</strong><small>Stay organized throughout the season.</small></div></li></ol>
+            </section>
+          </div>
+          <section class="panel recent-panel"><div class="panel-heading"><div><h3>Recent Farm Records</h3><p>Your latest saved farms.</p></div><button class="text-button" data-go="farm">View all →</button></div><div id="dashboardRecent" class="recent-list"><div class="empty-inline">No farm records yet. Add your first rice farm to get started.</div></div></section>
+        </section>
+
+        <section id="farmPage" class="page-section">
+          <div class="module-heading"><div><p class="eyebrow">FARM MANAGEMENT</p><h2>My Rice Farm</h2><p>Register, update, search, and manage your rice farm records.</p></div><button class="primary-button" id="addFarmButton">＋ Add New Farm</button></div>
+          <div class="farm-stats">
+            <article class="stat-card"><div class="stat-top"><span>Total Farms</span><span class="stat-icon">🌱</span></div><strong id="farmCount">0</strong><small>Registered farms</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Growing</span><span class="stat-icon">🌿</span></div><strong id="growingCount">0</strong><small>Active growing farms</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total Area</span><span class="stat-icon">📐</span></div><strong id="totalArea">0 ha</strong><small>Combined area</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Ready for Harvest</span><span class="stat-icon">🌾</span></div><strong id="harvestCount">0</strong><small>Marked as ready</small></article>
+          </div>
+          <section class="panel farm-record-panel">
+            <div class="panel-heading"><div><h3>Farm Records</h3><p>All your registered rice farms in one place.</p></div></div>
+            <div class="farm-toolbar"><label class="search-box">⌕ <input id="farmSearch" type="search" placeholder="Search farmer, farm, or location..." aria-label="Search farm records"></label><select id="farmFilter" aria-label="Filter by status"><option value="all">All Status</option><option value="Growing">Growing</option><option value="Ready for Harvest">Ready for Harvest</option><option value="Harvested">Harvested</option></select></div>
+            <div class="table-wrap"><table class="farm-table"><thead><tr><th>Farm / Farmer</th><th>Location</th><th>Rice Variety</th><th>Area</th><th>Expected Harvest</th><th>Status</th><th>Actions</th></tr></thead><tbody id="farmTableBody"></tbody></table></div>
+            <div id="emptyFarm" class="empty-state"><div>🌾</div><h3>No farm records found</h3><p>Add a rice farm or adjust your search and filter.</p><button class="primary-button" id="emptyAddButton">＋ Add Farm Record</button></div>
+          </section>
+        </section>
+
+        <section id="calendarPage" class="page-section">
+          <div class="module-heading"><div><p class="eyebrow">ACTIVITY MANAGEMENT</p><h2>Farm Calendar</h2><p>Plan and monitor the work needed throughout each growing season.</p></div><button class="primary-button" id="addActivityButton">＋ Add Activity</button></div>
+          <div class="calendar-stats"><article class="stat-card"><div class="stat-top"><span>Upcoming</span><span class="stat-icon">📅</span></div><strong id="upcomingCount">0</strong><small>Not yet completed</small></article><article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon">✅</span></div><strong id="completedCount">0</strong><small>Finished activities</small></article><article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon">⚠️</span></div><strong id="overdueCount">0</strong><small>Past due activities</small></article></div>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h3>Farm Activities</h3><p>Keep every task organized and on schedule.</p></div></div><div class="farm-toolbar"><select id="activityTypeFilter" aria-label="Filter by activity type"><option value="all">All Activity Types</option><option>Land preparation</option><option>Planting</option><option>Irrigation</option><option>Fertilization</option><option>Pest and disease inspection</option><option>Harvesting</option></select><select id="activityStatusFilter" aria-label="Filter by activity status"><option value="all">All Status</option><option value="pending">Upcoming</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select></div><div id="activityList" class="activity-list"></div></section>
+        </section>
+
+        <section id="guidePage" class="page-section">
+          <div class="module-heading"><div><p class="eyebrow">RICE FARMING RESOURCES</p><h2>Rice Growing Guide</h2><p>Practical guidance for a healthy and productive rice crop.</p></div></div>
+          <div class="guide-cards">
+            <article class="panel"><span class="guide-icon">🚜</span><h3>Land Preparation</h3><p>Remove weeds and residues, repair bunds, and level the field to help water distribute evenly.</p></article>
+            <article class="panel"><span class="guide-icon">🌾</span><h3>Seed Selection</h3><p>Choose certified rice seed suitable for your season and local conditions. Store seed in a clean, dry place.</p></article>
+            <article class="panel"><span class="guide-icon">🌱</span><h3>Planting</h3><p>Plant healthy seedlings at the recommended spacing. Adjust timing based on weather and local advice.</p></article>
+            <article class="panel"><span class="guide-icon">💧</span><h3>Water Management</h3><p>Maintain an appropriate water level by crop stage. Drain fields carefully when local recommendations require it.</p></article>
+            <article class="panel"><span class="guide-icon">🧪</span><h3>Fertilizer Management</h3><p>Use soil test results or consult your agriculture technician. Apply the right amount at the right growth stage.</p></article>
+            <article class="panel"><span class="guide-icon">🔍</span><h3>Pest and Disease Monitoring</h3><p>Inspect crops regularly. Identify problems early and use integrated pest management before applying chemicals.</p></article>
+            <article class="panel"><span class="guide-icon">🌾</span><h3>Harvesting</h3><p>Harvest at the recommended maturity stage. Dry and store grain properly to reduce post-harvest losses.</p></article>
+          </div>
+        </section>
+
+        <section id="reportsPage" class="page-section">
+          <div class="module-heading"><div><p class="eyebrow">FARM SUMMARY</p><h2>Farm Reports</h2><p>A clear overview of your registered farms and field activities.</p></div><button class="secondary-button" id="printReportButton">🖨 Print Report</button></div>
+          <div class="report-grid"><article class="stat-card"><div class="stat-top"><span>Registered Farms</span><span class="stat-icon">🌱</span></div><strong id="reportFarmCount">0</strong><small>All saved records</small></article><article class="stat-card"><div class="stat-top"><span>Total Area</span><span class="stat-icon">📐</span></div><strong id="reportArea">0 ha</strong><small>Combined farm area</small></article><article class="stat-card"><div class="stat-top"><span>Completed Activities</span><span class="stat-icon">✅</span></div><strong id="reportCompleted">0</strong><small>Finished tasks</small></article><article class="stat-card"><div class="stat-top"><span>Upcoming Activities</span><span class="stat-icon">📅</span></div><strong id="reportUpcoming">0</strong><small>Pending tasks</small></article></div>
+          <div class="dashboard-grid"><section class="panel"><div class="panel-heading"><div><h3>Farm Status Distribution</h3><p>Number of farms by current status.</p></div></div><div id="statusChart" class="bar-chart"></div></section><section class="panel"><div class="panel-heading"><div><h3>Rice Varieties Planted</h3><p>Variety summary across your farm records.</p></div></div><div id="varietyChart" class="bar-chart"></div></section></div>
+          <section class="panel"><div class="panel-heading"><div><h3>Farm Record Summary</h3><p>Details for all registered farms.</p></div></div><div class="table-wrap"><table class="farm-table"><thead><tr><th>Farm</th><th>Farmer</th><th>Area</th><th>Status</th><th>Expected Harvest</th></tr></thead><tbody id="reportFarmTable"></tbody></table></div></section>
+        </section>
+
+        <section id="adminPage" class="page-section">
+          <div class="module-heading"><div><p class="eyebrow">BARANGAY ADMINISTRATION</p><h2>Farmer Management</h2><p>View registered accounts and an overview of submitted farm records on this browser.</p></div></div>
+          <div class="report-grid">
+            <article class="stat-card"><div class="stat-top"><span>Registered Farmers</span><span class="stat-icon">👨‍🌾</span></div><strong id="adminFarmerCount">0</strong><small>Farmer accounts</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total Farm Records</span><span class="stat-icon">🌱</span></div><strong id="adminFarmCount">0</strong><small>Across registered accounts</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total Farm Area</span><span class="stat-icon">📐</span></div><strong id="adminFarmArea">0 ha</strong><small>Combined recorded area</small></article>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><h3>Registered Accounts</h3><p>Accounts stored in this browser's LocalStorage.</p></div></div><div class="table-wrap"><table class="farm-table"><thead><tr><th>Display Name</th><th>Username</th><th>Role</th><th>Registered</th><th>Farm Records</th></tr></thead><tbody id="adminUsersTable"></tbody></table></div></section>
+          <section class="panel"><div class="panel-heading"><div><h3>All Recorded Farms</h3><p>Farm records saved under each account on this browser.</p></div></div><div class="table-wrap"><table class="farm-table"><thead><tr><th>Farm</th><th>Farmer</th><th>Location</th><th>Area</th><th>Status</th></tr></thead><tbody id="adminFarmsTable"></tbody></table></div></section>
+        </section>
+      </div>
+      <footer class="footer">© 2026 AGROKABAYAN · Supporting barangay farmers, one harvest at a time.</footer>
+    </main>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="modal-overlay" id="farmModal" aria-hidden="true">
+    <section class="farm-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">FARM INFORMATION</p><h2 id="modalTitle">Add New Farm</h2><p>Fill in the details of your rice farm.</p></div><button class="icon-button" id="closeFarmModal" aria-label="Close dialog">×</button></div>
+      <form id="farmForm">
+        <input type="hidden" id="farmId">
+        <div class="form-grid">
+          <label class="form-group full-width">Farmer's Name<input id="farmerName" type="text" maxlength="80" placeholder="e.g. Juan Dela Cruz" required></label>
+          <label class="form-group full-width">Farm Name<input id="farmName" type="text" maxlength="80" placeholder="e.g. Main Rice Farm" required></label>
+          <label class="form-group full-width">Farm Location<input id="farmLocation" type="text" maxlength="120" placeholder="Barangay, Municipality" required></label>
+          <label class="form-group">Rice Variety<select id="riceVariety" required><option value="">Select variety</option><option>NSIC Rc 222</option><option>NSIC Rc 216</option><option>NSIC Rc 160</option><option>NSIC Rc 402</option><option>Other</option></select></label>
+          <label class="form-group">Farm Area (hectares)<input id="farmArea" type="number" min="0.01" max="10000" step="0.01" placeholder="e.g. 2.5" required></label>
+          <label class="form-group">Planting Date<input id="plantingDate" type="date" required></label>
+          <label class="form-group">Growing Duration (days)<input id="harvestDays" type="number" min="1" max="365" value="120" required></label>
+          <label class="form-group full-width">Farm Status<select id="farmStatus" required><option>Growing</option><option>Ready for Harvest</option><option>Harvested</option></select></label>
+        </div>
+        <div class="harvest-preview"><span>🌾</span><div><small>Estimated harvest date</small><strong id="harvestPreview">Select a planting date</strong></div></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelFarmButton">Cancel</button><button type="submit" class="primary-button" id="saveFarmButton">Save Farm Record</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-overlay" id="activityModal" aria-hidden="true">
+    <section class="farm-modal small-modal" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle"><div class="modal-header"><div><p class="eyebrow">FARM ACTIVITY</p><h2 id="activityModalTitle">Add Activity</h2><p>Schedule a task for your rice farm.</p></div><button class="icon-button" id="closeActivityModal" aria-label="Close dialog">×</button></div><form id="activityForm"><input type="hidden" id="activityId"><div class="form-grid"><label class="form-group full-width">Activity Name<input id="activityName" type="text" maxlength="100" placeholder="e.g. Apply fertilizer" required></label><label class="form-group">Activity Type<select id="activityType" required><option value="">Select type</option><option>Land preparation</option><option>Planting</option><option>Irrigation</option><option>Fertilization</option><option>Pest and disease inspection</option><option>Harvesting</option></select></label><label class="form-group">Related Farm<select id="activityFarm"><option value="">No specific farm</option></select></label><label class="form-group">Scheduled Date<input id="activityDate" type="date" required></label><label class="form-group">Notes<textarea id="activityNotes" maxlength="300" placeholder="Optional instructions or reminders"></textarea></label></div><div class="modal-actions"><button type="button" class="secondary-button" id="cancelActivityButton">Cancel</button><button type="submit" class="primary-button" id="saveActivityButton">Save Activity</button></div></form></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
